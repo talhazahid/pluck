@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pluck for macOS — Your Figma library, natively on Mac</title>
+    <meta
+      name="description"
+      content="Pluck is a local macOS library for curated components, assets, images, styles, and variables synced straight from Figma."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <img src="./icon.png" alt="Pluck icon" class="brand-icon" />
+          <span>Pluck</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#setup">Setup</a>
+          <a href="#download">Download</a>
+          <a
+            href="https://github.com/talhazahid/pluck"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="btn btn-ghost"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            Light
+          </button>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-1.0.0-macOS-arm64.dmg"
+          >
+            Download for Mac
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>v1.0.0 · macOS Apple Silicon · Free &amp; Local-First</span>
+          </div>
+          <h1>Your Figma library,<br />living natively on macOS.</h1>
+          <p class="hero-sub">
+            Curate components, icons, images, styles, and variables inside
+            Figma—then search, inspect, and drag full-resolution exports
+            straight into any app on your Mac.
+          </p>
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-1.0.0-macOS-arm64.dmg"
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download for macOS (.dmg)
+            </a>
+            <a
+              class="btn btn-secondary btn-lg"
+              href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-Figma-Plugin-v1.0.0.zip"
+            >
+              Download Figma Plugin (.zip)
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>macOS 12+ (Apple Silicon)</span>
+            <span>·</span>
+            <a
+              href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-1.0.0-macOS-arm64.zip"
+              >Download .zip</a
+            >
+            <span>·</span>
+            <a
+              href="https://github.com/talhazahid/pluck/releases"
+              target="_blank"
+              rel="noopener"
+              >All releases</a
+            >
+          </div>
+
+          <!-- Interactive Pluck macOS Window Mockup -->
+          <div class="showcase-wrap">
+            <div class="mac-window" aria-label="Interactive Pluck macOS preview">
+              <div class="mac-titlebar">
+                <div class="mac-lights" aria-hidden="true">
+                  <span class="mac-light red"></span>
+                  <span class="mac-light yellow"></span>
+                  <span class="mac-light green"></span>
+                </div>
+                <label class="mock-search">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="mock-search-input"
+                    type="search"
+                    placeholder="Search assets, styles, and variables"
+                  />
+                </label>
+                <span class="mock-status-pill">
+                  <span class="live-dot"></span>
+                  Plugin connected
+                </span>
+              </div>
+
+              <div class="mock-body">
+                <aside class="mock-sidebar">
+                  <span class="mock-section-label">Library</span>
+                  <button
+                    class="mock-nav-btn active"
+                    data-filter="all"
+                    type="button"
+                  >
+                    <span>All items</span>
+                    <span class="mock-count">6</span>
+                  </button>
+                  <button
+                    class="mock-nav-btn"
+                    data-filter="component"
+                    type="button"
+                  >
+                    <span>Components</span>
+                    <span class="mock-count">2</span>
+                  </button>
+                  <button
+                    class="mock-nav-btn"
+                    data-filter="asset"
+                    type="button"
+                  >
+                    <span>Assets</span>
+                    <span class="mock-count">2</span>
+                  </button>
+                  <button
+                    class="mock-nav-btn"
+                    data-filter="paint"
+                    type="button"
+                  >
+                    <span>Styles</span>
+                    <span class="mock-count">2</span>
+                  </button>
+                  <span class="mock-section-label">Figma sources</span>
+                  <div class="mock-nav-btn">
+                    <span>Design System v2</span>
+                    <span class="mock-count">6</span>
+                  </div>
+                </aside>
+
+                <div class="mock-main">
+                  <div class="mock-toolbar">
+                    <div>
+                      <h2 id="mock-heading">Asset library</h2>
+                      <small id="mock-subtitle">6 items · Try clicking or searching</small>
+                    </div>
+                    <label class="mock-slider">
+                      <span>Size</span>
+                      <input
+                        id="mock-size"
+                        type="range"
+                        min="1"
+                        max="5"
+                        value="3"
+                      />
+                    </label>
+                  </div>
+                  <div class="mock-grid" id="mock-grid"></div>
+                </div>
+
+                <aside class="mock-inspector">
+                  <div class="mock-inspector-head">Details</div>
+                  <div class="mock-inspector-preview" id="inspector-preview"></div>
+                  <h3 id="inspector-name">Primary Button</h3>
+                  <dl class="mock-dl" id="inspector-dl"></dl>
+                </aside>
+              </div>
+
+              <div class="mock-footer">
+                <span>Plugin connected · Local sync on localhost:43127</span>
+                <span id="mock-footer-count">6 items</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-eyebrow">Built for designers</div>
+          <h2 class="section-title">Everything you reuse, one drag away.</h2>
+          <p class="section-lead">
+            Pluck keeps your curated Figma assets offline-ready on your Mac so
+            you never have to dig through massive design files just to grab a
+            logo, token, or component.
+          </p>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </div>
+              <h3>Private Local-First Sync</h3>
+              <p>
+                Pairs directly with the Pluck Figma plugin over loopback
+                (<span class="code-chip">localhost:43127</span>) with a one-time
+                8-character code. Your assets stay on your Mac—even when Figma
+                is closed.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v13" />
+                  <path d="m19 9-7 7-7-7" />
+                  <path d="M5 20h14" />
+                </svg>
+              </div>
+              <h3>Native macOS Drag-Out</h3>
+              <p>
+                Grab any card and drop full-resolution PNG, SVG, JPG, WebP, or
+                GIF exports straight into Finder, Keynote, Slack, Notion, or
+                your code editor.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <h3>Curated, Never Cluttered</h3>
+              <p>
+                Only the components, layers, color styles, and variables you
+                explicitly pick enter your library—organized cleanly by Figma
+                source and project.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </div>
+              <h3>One-Click Deep Links</h3>
+              <p>
+                Inspect hex tokens, typography values, descriptions, and group
+                metadata—then jump directly to the exact layer in Figma whenever
+                you need to edit.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="setup">
+        <div class="container">
+          <div class="section-eyebrow">Quick start</div>
+          <h2 class="section-title">Paired and syncing in 60 seconds.</h2>
+          <p class="section-lead">
+            No account creation, no cloud upload, no subscription. Just install
+            Pluck on your Mac and import the companion Figma plugin.
+          </p>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Install Pluck for macOS</h3>
+              <p>
+                Download <span class="code-chip">Pluck-1.0.0-macOS-arm64.dmg</span>,
+                open it, and drag <strong>Pluck</strong> into your Applications
+                folder.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Import the Figma Plugin</h3>
+              <p>
+                Unzip <span class="code-chip">Pluck-Figma-Plugin-v1.0.0.zip</span>.
+                In Figma Desktop, go to
+                <strong>Plugins → Development → Import plugin from manifest…</strong>
+                and select <span class="code-chip">manifest.json</span>.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Pair &amp; Curate</h3>
+              <p>
+                Click <strong>Connect Figma → Generate code</strong> in Pluck,
+                paste the 8-character code into the Figma plugin, and start
+                adding layers, styles, and variables.
+              </p>
+            </div>
+          </div>
+
+          <details class="note-box">
+            <summary>
+              macOS Gatekeeper tip: First launch of an unsigned open-source app
+            </summary>
+            <p style="margin: 10px 0 0">
+              Because this release is not yet notarized with a paid Apple
+              Developer certificate, macOS may show a warning on first launch.
+              Run this command in Terminal after dragging Pluck to Applications:
+            </p>
+            <pre><code>xattr -cr /Applications/Pluck.app</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <div class="download-banner">
+            <div>
+              <h2>Ready to try Pluck on macOS?</h2>
+              <p>
+                Download the v1.0.0 macOS installer and companion Figma plugin
+                directly from GitHub Releases.
+              </p>
+            </div>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-1.0.0-macOS-arm64.dmg"
+              >
+                Download macOS (.dmg)
+              </a>
+              <a
+                class="btn btn-secondary btn-lg"
+                href="https://github.com/talhazahid/pluck/releases/latest/download/Pluck-Figma-Plugin-v1.0.0.zip"
+              >
+                Figma Plugin (.zip)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="./icon.png" alt="" class="brand-icon" />
+          <span>Pluck</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/talhazahid/pluck"
+            target="_blank"
+            rel="noopener"
+            >Source Code</a
+          >
+          <a
+            href="https://github.com/talhazahid/pluck/releases"
+            target="_blank"
+            rel="noopener"
+            >Releases</a
+          >
+          <a
+            href="https://github.com/talhazahid/pluck/issues"
+            target="_blank"
+            rel="noopener"
+            >Feedback</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const items = [
+        {
+          id: "1",
+          name: "Primary Button",
+          kind: "component",
+          kindLabel: "Component",
+          group: "Controls",
+          source: "Design System v2",
+          value: "40px · Radius 10",
+          projects: "Marketing, Web App",
+          render: () =>
+            `<div style="padding:8px 14px;border-radius:8px;background:#6D5BFF;color:#fff;font-size:11px;font-weight:600;box-shadow:0 4px 12px rgba(109,91,255,.35)">Get started</div>`,
+          checker: true,
+        },
+        {
+          id: "2",
+          name: "Brand Violet / 600",
+          kind: "paint",
+          kindLabel: "Color style",
+          group: "Brand",
+          source: "Design System v2",
+          value: "#6D5BFF",
+          projects: "Core Tokens",
+          render: () =>
+            `<div style="width:100%;height:100%;background:#6D5BFF"></div>`,
+          checker: false,
+        },
+        {
+          id: "3",
+          name: "Pluck Mark SVG",
+          kind: "asset",
+          kindLabel: "Asset",
+          group: "Brand Marks",
+          source: "Design System v2",
+          value: "SVG · 64 × 64",
+          projects: "Marketing",
+          render: () =>
+            `<svg width="44" height="44" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#6D5BFF"/><polygon points="32,16 48,24 32,32 16,24" fill="#fff"/><polyline points="16,32 32,40 48,32" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3.2" stroke-linecap="round"/><polyline points="16,40 32,48 48,40" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+          checker: true,
+        },
+        {
+          id: "4",
+          name: "Obsidian Surface",
+          kind: "paint",
+          kindLabel: "Color style",
+          group: "Neutrals",
+          source: "Design System v2",
+          value: "#16161A",
+          projects: "Core Tokens",
+          render: () =>
+            `<div style="width:100%;height:100%;background:#16161A"></div>`,
+          checker: false,
+        },
+        {
+          id: "5",
+          name: "Command Pill",
+          kind: "component",
+          kindLabel: "Component",
+          group: "Navigation",
+          source: "Design System v2",
+          value: "32px · ⌘K",
+          projects: "Web App",
+          render: () =>
+            `<div style="padding:6px 10px;border-radius:7px;background:#16161A;border:1px solid #34343C;color:#EDEDEF;font-size:11px;font-family:monospace">⌘K Search</div>`,
+          checker: true,
+        },
+        {
+          id: "6",
+          name: "Sparkle Badge",
+          kind: "asset",
+          kindLabel: "Asset",
+          group: "Icons",
+          source: "Design System v2",
+          value: "PNG 2x · 96 × 96",
+          projects: "Marketing",
+          render: () =>
+            `<div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#7C6CFF,#22C55E);display:grid;place-items:center;color:#fff;font-size:18px">✦</div>`,
+          checker: true,
+        },
+      ];
+
+      let activeFilter = "all";
+      let query = "";
+      let selectedId = "1";
+
+      const grid = document.getElementById("mock-grid");
+      const heading = document.getElementById("mock-heading");
+      const subtitle = document.getElementById("mock-subtitle");
+      const footerCount = document.getElementById("mock-footer-count");
+      const inspectorPreview = document.getElementById("inspector-preview");
+      const inspectorName = document.getElementById("inspector-name");
+      const inspectorDl = document.getElementById("inspector-dl");
+
+      function render() {
+        const filtered = items.filter((item) => {
+          if (activeFilter !== "all" && item.kind !== activeFilter)
+            return false;
+          if (!query) return true;
+          const hay =
+            `${item.name} ${item.kindLabel} ${item.group} ${item.value} ${item.projects}`.toLowerCase();
+          return hay.includes(query);
+        });
+
+        grid.innerHTML = filtered
+          .map(
+            (item) => `
+          <button type="button" class="mock-card ${item.id === selectedId ? "selected" : ""}" data-id="${item.id}">
+            <span class="mock-preview ${item.checker ? "checker" : ""}">${item.render()}</span>
+            <span class="mock-card-name">${item.name}</span>
+            <span class="mock-card-meta">${item.kindLabel} · ${item.group}</span>
+          </button>
+        `,
+          )
+          .join("");
+
+        const countText = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+        subtitle.textContent = `${countText} · Interactive preview`;
+        footerCount.textContent = countText;
+
+        const current =
+          filtered.find((i) => i.id === selectedId) || filtered[0] || items[0];
+        if (current) {
+          inspectorPreview.innerHTML = current.render();
+          inspectorPreview.className = `mock-inspector-preview ${current.checker ? "checker" : ""}`;
+          inspectorName.textContent = current.name;
+          inspectorDl.innerHTML = `
+            <div><dt>Type</dt><dd>${current.kindLabel}</dd></div>
+            <div><dt>Source</dt><dd>${current.source}</dd></div>
+            <div><dt>Group</dt><dd>${current.group}</dd></div>
+            <div><dt>Value</dt><dd>${current.value}</dd></div>
+            <div><dt>Projects</dt><dd>${current.projects}</dd></div>
+          `;
+        }
+
+        grid.querySelectorAll(".mock-card").forEach((el) => {
+          el.addEventListener("click", () => {
+            selectedId = el.dataset.id;
+            render();
+          });
+        });
+      }
+
+      document.querySelectorAll(".mock-nav-btn[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".mock-nav-btn[data-filter]")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          heading.textContent =
+            activeFilter === "all" ? "Asset library" : btn.children[0].textContent;
+          render();
+        });
+      });
+
+      document
+        .getElementById("mock-search-input")
+        .addEventListener("input", (e) => {
+          query = e.target.value.trim().toLowerCase();
+          render();
+        });
+
+      const sizeMap = { 1: "96px", 2: "112px", 3: "128px", 4: "152px", 5: "180px" };
+      document.getElementById("mock-size").addEventListener("input", (e) => {
+        grid.style.setProperty("--tile-min", sizeMap[e.target.value]);
+      });
+
+      const themeBtn = document.getElementById("theme-toggle");
+      themeBtn.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+      });
+
+      render();
+    </script>
+  </body>
+</html>
