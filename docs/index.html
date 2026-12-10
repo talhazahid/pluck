@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,12 +39,48 @@
         </nav>
         <div class="nav-actions">
           <button
-            class="btn btn-ghost"
+            class="btn btn-icon"
             id="theme-toggle"
             type="button"
-            aria-label="Toggle color theme"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme"
           >
-            Light
+            <svg
+              class="icon-moon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
           </button>
           <a
             class="btn btn-primary"
@@ -589,11 +625,18 @@
       });
 
       const themeBtn = document.getElementById("theme-toggle");
+      function syncThemeLabel(theme) {
+        const label =
+          theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+        themeBtn.setAttribute("aria-label", label);
+        themeBtn.setAttribute("title", label);
+      }
+      syncThemeLabel(document.documentElement.dataset.theme || "light");
       themeBtn.addEventListener("click", () => {
         const root = document.documentElement;
         const next = root.dataset.theme === "dark" ? "light" : "dark";
         root.dataset.theme = next;
-        themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+        syncThemeLabel(next);
       });
 
       render();
