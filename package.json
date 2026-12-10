@@ -1,0 +1,30 @@
+{
+  "name": "pluck",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm tokens && turbo dev",
+    "dev:plugin": "pnpm --filter @pluck/figma-plugin dev",
+    "tokens": "pnpm --filter @pluck/tokens generate",
+    "build": "pnpm tokens && turbo build",
+    "typecheck": "pnpm tokens && turbo typecheck",
+    "lint": "eslint . && node scripts/lint-styles.mjs && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run packages",
+    "qa": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.8.0",
+    "turbo": "^2.8.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.57.0",
+    "vitest": "^4.1.0"
+  }
+}

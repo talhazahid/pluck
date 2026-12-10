@@ -1,0 +1,16 @@
+{
+  "name": "@pluck/icons",
+  "private": true,
+  "type": "module",
+  "exports": "./src/icons.tsx",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0"
+  }
+}

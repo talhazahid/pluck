@@ -1,0 +1,19 @@
+{
+  "name": "@pluck/tokens",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/tokens.ts",
+    "./styles.css": "./generated/tokens.css",
+    "./tailwind": "./generated/tailwind.cjs",
+    "./plugin.json": "./generated/plugin.json"
+  },
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Pluck",
+  "id": "1706642073825024911",
+  "api": "1.0.0",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "main": "code.js",
+  "ui": "index.html",
+  "permissions": [
+    "currentuser",
+    "teamlibrary"
+  ],
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:43127"
+    ]
+  }
+}
